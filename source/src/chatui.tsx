@@ -7,6 +7,85 @@ import { Play } from "./ui";
 import { MODES, SCENES, systemPrompt, streamChat, parseReply, cuteError, hasAi, type ChatMode, type RoleScene } from "./gemini";
 import { chatHistory, chatLeft, canSendChat, pushChat, clearChat, turnsForSend, claimChatXp, CHAT_DAILY_CAP, type ChatMsg } from "./chat";
 
+
+/** Keep the chat sheet inside the visual viewport, lock page scroll, and close on back / Esc. */
+function useChatFrame(onClose: () => void, histKey: string) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const popped = useRef(false);
+  const close = () => {
+    try {
+      if (history.state && history.state[histKey]) { history.back(); return; }
+    } catch { /* */ }
+    onCloseRef.current();
+  };
+  useEffect(() => {
+    popped.current = false;
+    try { history.pushState({ ...(history.state && typeof history.state === "object" ? history.state : {}), [histKey]: 1 }, "", location.href); } catch { /* */ }
+    const onPop = () => { popped.current = true; onCloseRef.current(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); close(); } };
+    const body = document.body;
+    const html = document.documentElement;
+    const scrollY = window.scrollY;
+    const prev = { overflow: body.style.overflow, position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, htmlOv: html.style.overflow };
+    html.classList.add("yll-chat-lock");
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    const el = rootRef.current;
+    const apply = () => {
+      if (!el) return;
+      const desktop = window.matchMedia && window.matchMedia("(min-width: 720px)").matches;
+      const vv = window.visualViewport;
+      if (desktop || !vv) {
+        el.style.top = "";
+        el.style.left = "";
+        el.style.width = "";
+        el.style.height = "";
+        el.style.right = "";
+        el.style.bottom = "";
+        return;
+      }
+      el.style.top = `${vv.offsetTop}px`;
+      el.style.left = `${vv.offsetLeft}px`;
+      el.style.width = `${vv.width}px`;
+      el.style.height = `${vv.height}px`;
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+    };
+    apply();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", apply);
+    vv?.addEventListener("scroll", apply);
+    window.addEventListener("resize", apply);
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("keydown", onKey);
+      vv?.removeEventListener("resize", apply);
+      vv?.removeEventListener("scroll", apply);
+      window.removeEventListener("resize", apply);
+      html.classList.remove("yll-chat-lock");
+      body.style.overflow = prev.overflow;
+      html.style.overflow = prev.htmlOv;
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.left = prev.left;
+      body.style.right = prev.right;
+      body.style.width = prev.width;
+      window.scrollTo(0, scrollY);
+      try { if (!popped.current && history.state && history.state[histKey]) history.back(); } catch { /* */ }
+    };
+  }, [histKey]);
+  return { rootRef, close };
+}
+
 function chips(mode: ChatMode, scene: RoleScene): string[] {
   if (mode === "role" && scene === "order") return ["Cho mình một tô phở bò.", "Có cà phê sữa đá không?", "Tính tiền giúp mình."];
   if (mode === "role" && scene === "directions") return ["Xin hỏi nhà vệ sinh ở đâu?", "Đi thẳng rồi rẽ trái nhé?", "Cảm ơn bạn nhiều."];
@@ -105,18 +184,20 @@ export function ChatSheet({ onClose }: { onClose: () => void }) {
   };
 
   const parsedStream = stream ? parseReply(stream) : null;
+  const { rootRef, close } = useChatFrame(onClose, "yllChat");
 
   return (
-    <div className="yll-chat" role="dialog" aria-modal="true" aria-label={T("和我聊天")}>
+    <div className="yll-chat" ref={rootRef} role="dialog" aria-modal="true" aria-label={T("和我聊天")}>
       <header className="yll-chat-bar">
+        <button type="button" className="yll-chat-back kbtn" onClick={close} aria-label={T("返回")}>← {T("返回")}</button>
         <BuddyArt id={pet.buddyId} size={48} mood={mood} equipped={pet.equipped} title={pet.name || meta.name} />
         <div className="yll-chat-who">
           <b>{pet.name || meta.name}</b>
           <span className="muted">{busy ? T("正在想…") : T("学习伙伴 · 北部越南语")}</span>
         </div>
         <div className="yll-chat-tools">
-          <button className="kbtn" onClick={() => { if (confirm(T("清空和这位伙伴的对话？"))) { clearChat(pet.buddyId); setMsgs([]); setErr(""); } }}>{T("清空")}</button>
-          <button className="kbtn" onClick={onClose} aria-label={T("关闭")}>✕</button>
+          <button type="button" className="kbtn" onClick={() => { if (confirm(T("清空和这位伙伴的对话？"))) { clearChat(pet.buddyId); setMsgs([]); setErr(""); } }}>{T("清空")}</button>
+          <button type="button" className="kbtn yll-chat-x" onClick={close} aria-label={T("关闭")}>×</button>
         </div>
       </header>
 

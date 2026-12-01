@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useT } from "./i18n";
 import { getPet, levelOf } from "./pet";
+import { buddySrc } from "./petart";
 import { lessonDoneCount, progress } from "./progress";
 import { listenStats } from "./listen";
 
@@ -44,21 +45,30 @@ export function StudentCard() {
     setCode(c);
     const cv = canvasRef.current; if (!cv) return;
     const w = 720, h = 420; cv.width = w; cv.height = h;
-    const x = cv.getContext("2d")!;
-    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#ffe4ea"); g.addColorStop(1, "#e4f6ef");
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#8a2048"; x.font = "bold 36px sans-serif"; x.fillText("越来越溜 · 学习卡", 36, 64);
-    x.font = "20px sans-serif"; x.fillStyle = "#4a2434";
-    const lines = [
-      `姓名：${d.n}    班级：${d.c || "（未填）"}`,
-      `伙伴等级：${d.lv}    经验：${d.xp}    星星：${d.st}`,
-      `完成课程：${d.ls} / 10    连续学习：${d.s} 天`,
-      `听力答题：${d.ln ? d.lp + "%" : "暂无"}（共 ${d.ln} 题）`,
-      `日期：${d.d}`,
-    ];
-    lines.forEach((t, i) => x.fillText(t, 36, 130 + i * 42));
-    x.font = "12px monospace"; x.fillStyle = "#8a4e62";
-    x.fillText(c, 36, 390);
+    const paint = (buddy?: HTMLImageElement) => {
+      const x = cv.getContext("2d")!;
+      const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#ffe4ea"); g.addColorStop(1, "#e4f6ef");
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.fillStyle = "#8a2048"; x.font = "bold 36px sans-serif"; x.fillText("越来越溜 · 学习卡", 36, 64);
+      x.font = "20px sans-serif"; x.fillStyle = "#4a2434";
+      const lines = [
+        `姓名：${d.n}    班级：${d.c || "（未填）"}`,
+        `伙伴等级：${d.lv}    经验：${d.xp}    星星：${d.st}`,
+        `完成课程：${d.ls} / 10    连续学习：${d.s} 天`,
+        `听力答题：${d.ln ? d.lp + "%" : "暂无"}（共 ${d.ln} 题）`,
+        `日期：${d.d}`,
+      ];
+      lines.forEach((t, i) => x.fillText(t, 36, 130 + i * 42));
+      if (buddy) {
+        x.drawImage(buddy, 530, 90, 160, 160);
+      }
+      x.font = "12px monospace"; x.fillStyle = "#8a4e62";
+      x.fillText(c, 36, 390);
+    };
+    const img = new Image();
+    img.onload = () => paint(img);
+    img.onerror = () => paint();
+    img.src = buddySrc(getPet().buddyId, "idle", 200);
   };
   const download = () => {
     const cv = canvasRef.current; if (!cv || !code) return;

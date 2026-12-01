@@ -1,5 +1,5 @@
-const CACHE = "yll-v2";
-const SHELL = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./assets/data.js", "./assets/icon-192.png", "./manifest.json"];
+const CACHE = "yll-v3";
+const SHELL = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./assets/data.js", "./assets/icon-192.png", "./manifest.json", "./assets/buddies/liuliu-idle-192.webp", "./assets/buddies/lianlian-idle-192.webp", "./assets/buddies/feifei-idle-192.webp", "./assets/buddies/daodao-idle-192.webp"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

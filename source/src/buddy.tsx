@@ -85,6 +85,7 @@ export function BuddyDock() {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("home");
   const [bubble, setBubble] = useState("");
+  const [bubbleMood, setBubbleMood] = useState<"happy" | "think">("think");
   const [choosing, setChoosing] = useState(false);
   const teacher = typeof location !== "undefined" && (location.search.includes("teacher=1") || (location.hash || "").startsWith("#/teacher"));
 
@@ -93,19 +94,20 @@ export function BuddyDock() {
   }, [pet.picked]);
 
   useEffect(() => {
-    const show = (text: string) => {
+    const show = (text: string, mood: "happy" | "think" = "think") => {
       if (pet.hidden || pet.minimized || !pet.picked) return;
       const now = Date.now();
       if (now - lastBubbleAt < BUBBLE_CD) return;
       lastBubbleAt = now;
+      setBubbleMood(mood);
       setBubble(text);
       window.setTimeout(() => setBubble((cur) => (cur === text ? "" : cur)), 5000);
     };
     const t = window.setTimeout(() => {
-      if (canDaily()) show("今天还没打卡，点我就可以。");
-      else if (pet.streak >= 2) show("连着学了 " + pet.streak + " 天，真稳。");
+      if (canDaily()) show("今天还没打卡，点我就可以。", "think");
+      else if (pet.streak >= 2) show("连着学了 " + pet.streak + " 天，真稳。", "happy");
     }, 1400);
-    const onCheer = () => show("这题练得漂亮，继续吧。");
+    const onCheer = () => show("这题练得漂亮，继续吧。", "happy");
     window.addEventListener("yll-cheer", onCheer);
     return () => { window.clearTimeout(t); window.removeEventListener("yll-cheer", onCheer); };
   }, [pet.hidden, pet.minimized, pet.picked, pet.streak]);
@@ -160,7 +162,7 @@ export function BuddyDock() {
               }}
             >
               <span className="pet-bounce" style={{ display: "block" }}>
-                <BuddyArt id={pet.buddyId} size={pet.minimized ? 36 : 60} equipped={pet.equipped} title={pet.name || meta.name} />
+                <BuddyArt id={pet.buddyId} size={pet.minimized ? 36 : 60} mood={!open && bubble ? bubbleMood : "idle"} equipped={pet.equipped} title={pet.name || meta.name} />
               </span>
             </button>
           </div>

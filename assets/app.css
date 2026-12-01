@@ -171,7 +171,9 @@ input.fill{width:100%;border:1.5px solid rgba(var(--bd),.9);border-radius:12px;p
 @media (max-width:720px){.deco{display:none}}
 
 /* study buddy dock */
-.yll-buddy-art{display:block;overflow:visible}
+.yll-buddy-art{position:relative;display:inline-block;vertical-align:middle;line-height:0;overflow:visible}
+.yll-buddy-art img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.yll-buddy-art .bb-acc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .yll-buddy-art.no-default-hat .bb-default-hat{display:none}
 .yll-room,.yll-wardrobe{background:linear-gradient(180deg,var(--soft2),var(--soft3));border-radius:20px;overflow:hidden;border:1.5px solid rgba(var(--bd),.8);padding:8px 8px 0}
 .yll-room-stage{display:flex;justify-content:center;padding:8px 0 0}

@@ -1,0 +1,15 @@
+{
+  "name": "越来越溜",
+  "short_name": "越来越溜",
+  "description": "华语学习者的越南语自学站，默认北部口音。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6f8",
+  "theme_color": "#d65078",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

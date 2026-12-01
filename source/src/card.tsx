@@ -51,7 +51,7 @@ export function StudentCard() {
     x.font = "20px sans-serif"; x.fillStyle = "#4a2434";
     const lines = [
       `姓名：${d.n}    班级：${d.c || "（未填）"}`,
-      `溜溜等级：${d.lv}    经验：${d.xp}    星星：${d.st}`,
+      `伙伴等级：${d.lv}    经验：${d.xp}    星星：${d.st}`,
       `完成课程：${d.ls} / 10    连续学习：${d.s} 天`,
       `听力答题：${d.ln ? d.lp + "%" : "暂无"}（共 ${d.ln} 题）`,
       `日期：${d.d}`,

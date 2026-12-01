@@ -6,6 +6,13 @@ let tok = 0;
 let mp3Broken = false;
 const subs = new Set<() => void>();
 export let speaking = "";
+let muted = false;
+export function setAudioMuted(v: boolean) {
+  muted = !!v;
+  if (muted) stopSpeak();
+}
+export function isAudioMuted() { return muted; }
+
 
 export function stopSpeak() {
   tok++;
@@ -42,6 +49,7 @@ function tts(text: string, who: "M" | "F", rate: number, my: number) {
   window.speechSynthesis.speak(u);
 }
 export function speak(file: string | undefined, text: string, who: "M" | "F" = "F", rate = 1): void {
+  if (muted) { speaking = ""; subs.forEach((f) => f()); return; }
   const my = ++tok;
   speaking = text;
   subs.forEach((f) => f());

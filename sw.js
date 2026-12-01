@@ -1,4 +1,4 @@
-const CACHE = "yll-v5";
+const CACHE = "yll-v6";
 const SHELL = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./assets/data.js", "./assets/icon-192.png", "./manifest.json", "./assets/buddies/liuliu-idle-192.webp", "./assets/buddies/lianlian-idle-192.webp", "./assets/buddies/feifei-idle-192.webp", "./assets/buddies/daodao-idle-192.webp"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const net = await fetch(e.request);
+      const net = await fetch(e.request, { cache: "no-store" });
       if (net && net.ok) cache.put(e.request, net.clone());
       return net;
     } catch {

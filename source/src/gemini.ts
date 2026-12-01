@@ -2,7 +2,7 @@ import { YLL_AI_PACK } from "./_cfg.gen";
 import { buddyMeta, type BuddyId } from "./petart";
 import { LESSONS } from "./lesson";
 
-export const AI_MODELS = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite"];
+export const AI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.8-flash", "gemini-3.5-flash"];
 let preferred = AI_MODELS[0];
 
 export function aiKey(): string {
@@ -91,9 +91,20 @@ export type StreamEvent =
   | { type: "done"; text: string; model: string }
   | { type: "error"; message: string; code?: number };
 
-function payload(sys: string, turns: ChatTurn[], useThink0: boolean) {
-  const gen: any = { temperature: 0.7, maxOutputTokens: 1024 };
-  if (useThink0) gen.thinkingConfig = { thinkingBudget: 0 };
+const FIRST_TOKEN_MS = 12_000;
+const TOTAL_MS = 40_000;
+const LOG_TAG = "yll-chat";
+
+function thinkVariants(model: string): (Record<string, unknown> | null)[] {
+  const liteOr35 = /flash-lite|3\.5-flash|3\.6-flash/.test(model);
+  if (liteOr35) return [{ thinkingLevel: "MINIMAL" }, { thinkingLevel: "LOW" }, null];
+  if (/gemini-3|flash-latest/.test(model)) return [{ thinkingLevel: "LOW" }, { thinkingLevel: "MINIMAL" }, null];
+  return [{ thinkingBudget: 0 }, null];
+}
+
+function payload(sys: string, turns: ChatTurn[], think: Record<string, unknown> | null) {
+  const gen: Record<string, unknown> = { temperature: 0.7, maxOutputTokens: 1024 };
+  if (think) gen.thinkingConfig = think;
   return {
     systemInstruction: { parts: [{ text: sys }] },
     contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
@@ -108,9 +119,31 @@ function extract(obj: any): { text: string; finish?: string; blocked?: string } 
   let text = "", finish = "";
   for (const c of obj?.candidates || []) {
     finish = c.finishReason || finish;
-    for (const p of (c.content || {}).parts || []) text += p.text || "";
+    for (const p of (c.content || {}).parts || []) {
+      if (p.thought) continue;
+      text += p.text || "";
+    }
   }
   return { text, finish };
+}
+
+function logDiag(info: Record<string, unknown>) {
+  try { console.log("[" + LOG_TAG + "]", JSON.stringify(info)); } catch { /* */ }
+}
+
+function linkAbort(parent: AbortSignal | undefined, child: AbortController) {
+  if (!parent) return () => {};
+  const on = () => { try { child.abort(); } catch { /* */ } };
+  if (parent.aborted) { on(); return () => {}; }
+  parent.addEventListener("abort", on);
+  return () => parent.removeEventListener("abort", on);
+}
+
+function applySseLine(line: string, onData: (data: string) => void) {
+  if (!line.startsWith("data:")) return;
+  const data = line.slice(5).trim();
+  if (!data || data === "[DONE]") return;
+  onData(data);
 }
 
 export async function streamChat(
@@ -123,71 +156,179 @@ export async function streamChat(
   if (!key) throw Object.assign(new Error("no-key"), { code: 0 });
   const models = [preferred, ...AI_MODELS.filter((m) => m !== preferred)];
   let lastErr: any = null;
+  const tAll = Date.now();
+  const remaining = () => Math.max(0, TOTAL_MS - (Date.now() - tAll));
   for (const model of models) {
-    for (const think0 of [true, false]) {
+    for (const think of thinkVariants(model)) {
       if (signal?.aborted) throw Object.assign(new Error("abort"), { code: 0 });
+      if (remaining() < 1500) break;
       try {
-        const text = await streamOnce(model, payload(sys, turns, think0), key, onChunk, signal);
-        preferred = model;
-        return { text, model };
+        const text = await attemptOnce(model, payload(sys, turns, think), key, onChunk, signal, "sse", remaining());
+        if (text.trim()) { preferred = model; return { text, model }; }
+        lastErr = Object.assign(new Error("empty"), { code: 503 });
       } catch (e: any) {
         lastErr = e;
         const code = e?.code || 0;
-        if (code === 0 && e?.message === "abort") throw e;
-        // 404 / 429 / 503 → try next variant/model; 400 on thinkingConfig → retry without
-        if (code === 400 && think0) continue;
-        if (code === 404 || code === 429 || code === 503) break;
-        if (code >= 500) break;
-        throw e;
+        if (e?.message === "abort") throw e;
+        if (code === 451 || e?.message === "safety") throw e;
+        if (code === 400) continue;
+        // After a timeout, try the next model immediately (don't spend another 12s on non-stream).
+        const skipJson = code === 404 || code === 429 || code === 401 || code === 403 || code === 408 || e?.message === "timeout";
+        if (!skipJson && remaining() > 2000) {
+          try {
+            const text = await attemptOnce(model, payload(sys, turns, think), key, onChunk, signal, "json", remaining());
+            if (text.trim()) { preferred = model; return { text, model }; }
+            lastErr = Object.assign(new Error("empty"), { code: 503 });
+          } catch (e2: any) {
+            lastErr = e2;
+            if (e2?.message === "abort") throw e2;
+            if (e2?.code === 451 || e2?.message === "safety") throw e2;
+            if (e2?.code === 400) continue;
+          }
+        }
+        break;
       }
     }
   }
-  throw lastErr || Object.assign(new Error("fail"), { code: 0 });
+  throw lastErr || Object.assign(new Error("timeout"), { code: 408 });
 }
 
-async function streamOnce(model: string, body: any, key: string, onChunk: (all: string) => void, signal?: AbortSignal): Promise<string> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
-  let res: Response;
+async function attemptOnce(
+  model: string,
+  body: any,
+  key: string,
+  onChunk: (all: string) => void,
+  signal: AbortSignal | undefined,
+  mode: "sse" | "json",
+  budgetMs?: number,
+): Promise<string> {
+  const path = mode === "json" ? ":generateContent" : ":streamGenerateContent?alt=sse";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}${path}`;
+  const ac = new AbortController();
+  const unlink = linkAbort(signal, ac);
+  const t0 = Date.now();
+  let ttfb: number | null = null;
+  let status = 0;
+  let finish = "";
+  let errMsg = "";
+  let firstTimer: ReturnType<typeof setTimeout> | undefined;
+  let totalTimer: ReturnType<typeof setTimeout> | undefined;
+  const gotToken = () => {
+    if (ttfb == null) ttfb = Date.now() - t0;
+    if (firstTimer) { clearTimeout(firstTimer); firstTimer = undefined; }
+  };
   try {
-    res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify(body),
-      signal,
+    const budget = Math.max(800, Math.min(TOTAL_MS, budgetMs ?? TOTAL_MS));
+    const first = Math.max(800, Math.min(FIRST_TOKEN_MS, budget));
+    const abortOrTimeout = (why: "first" | "total") => {
+      try { ac.abort(); } catch { /* */ }
+      // Reject even if fetch/read ignores AbortSignal (seen on some mobile browsers).
+      void why;
+    };
+    const firstP = new Promise<never>((_, rej) => {
+      firstTimer = setTimeout(() => {
+        abortOrTimeout("first");
+        rej(Object.assign(new Error("timeout"), { code: 408 }));
+      }, first);
     });
-  } catch (e: any) {
-    if (e?.name === "AbortError") throw Object.assign(new Error("abort"), { code: 0 });
-    throw Object.assign(new Error("offline"), { code: 0 });
-  }
-  if (!res.ok) {
-    let msg = "";
-    try { msg = (await res.text()).slice(0, 200); } catch { /* */ }
-    throw Object.assign(new Error(msg || "http"), { code: res.status });
-  }
-  if (!res.body) throw Object.assign(new Error("nobody"), { code: res.status });
-  const reader = res.body.getReader();
-  const dec = new TextDecoder();
-  let buf = "", all = "", blocked = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    const lines = buf.split(/\r?\n/);
-    buf = lines.pop() || "";
-    for (const line of lines) {
-      if (!line.startsWith("data:")) continue;
-      const data = line.slice(5).trim();
-      if (!data || data === "[DONE]") continue;
+    const totalP = new Promise<never>((_, rej) => {
+      totalTimer = setTimeout(() => {
+        abortOrTimeout("total");
+        rej(Object.assign(new Error("timeout"), { code: 408 }));
+      }, budget);
+    });
+    const work = (async () => {
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify(body),
+        signal: ac.signal,
+      });
+    } catch (e: any) {
+      if (e?.name === "AbortError" || ac.signal.aborted) {
+        if (signal?.aborted) throw Object.assign(new Error("abort"), { code: 0 });
+        throw Object.assign(new Error("timeout"), { code: 408 });
+      }
+      throw Object.assign(new Error("offline"), { code: 0 });
+    }
+    status = res.status;
+    if (!res.ok) {
+      let msg = "";
+      try { msg = (await res.text()).slice(0, 200); } catch { /* */ }
+      throw Object.assign(new Error(msg || "http"), { code: res.status });
+    }
+    if (mode === "json") {
+      const obj = await res.json();
+      const ex = extract(obj);
+      finish = ex.finish || "";
+      if ((ex.blocked || finish === "SAFETY" || finish === "BLOCKLIST" || finish === "PROHIBITED_CONTENT") && !ex.text.trim()) {
+        throw Object.assign(new Error("safety"), { code: 451 });
+      }
+      if (ex.text) { gotToken(); onChunk(ex.text); }
+      if (!ex.text.trim()) throw Object.assign(new Error("empty"), { code: 503, finish });
+      return ex.text;
+    }
+    if (!res.body) throw Object.assign(new Error("nobody"), { code: res.status });
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "", all = "", blocked = "";
+    const onData = (data: string) => {
       let obj: any;
-      try { obj = JSON.parse(data); } catch { continue; }
+      try { obj = JSON.parse(data); } catch { return; }
       const ex = extract(obj);
       if (ex.blocked) blocked = ex.blocked;
+      if (ex.finish) finish = ex.finish;
       if (ex.finish === "SAFETY" || ex.finish === "BLOCKLIST" || ex.finish === "PROHIBITED_CONTENT") blocked = ex.finish;
-      if (ex.text) { all += ex.text; onChunk(all); }
+      if (ex.text) { all += ex.text; gotToken(); onChunk(all); }
+    };
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          buf += dec.decode();
+          const lines = buf.split(/\r?\n/);
+          for (const line of lines) applySseLine(line, onData);
+          buf = "";
+          break;
+        }
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split(/\r?\n/);
+        buf = lines.pop() || "";
+        for (const line of lines) applySseLine(line, onData);
+      }
+    } catch (e: any) {
+      if (all.trim() && (e?.name === "AbortError" || ac.signal.aborted) && !signal?.aborted) return all;
+      if (e?.name === "AbortError" || ac.signal.aborted) {
+        if (signal?.aborted) throw Object.assign(new Error("abort"), { code: 0 });
+        throw Object.assign(new Error("timeout"), { code: 408 });
+      }
+      if (all.trim()) return all;
+      throw Object.assign(new Error("offline"), { code: 0 });
     }
+    if (blocked && !all.trim()) throw Object.assign(new Error("safety"), { code: 451 });
+    if (!all.trim()) throw Object.assign(new Error("empty"), { code: 503, finish });
+    return all;
+    })();
+    try {
+      return await Promise.race([work, firstP, totalP]);
+    } catch (e: any) {
+      if (e?.message === "timeout" || e?.code === 408) {
+        // If tokens already arrived, prefer returning them on total-timeout.
+        /* fall through to rethrow; work may still be hanging */
+      }
+      throw e;
+    }
+  } catch (e: any) {
+    errMsg = e?.message || "fail";
+    throw e;
+  } finally {
+    if (firstTimer) clearTimeout(firstTimer);
+    if (totalTimer) clearTimeout(totalTimer);
+    unlink();
+    logDiag({ model, status, ttfb, total: Date.now() - t0, finish, mode, err: errMsg || undefined });
   }
-  if (blocked && !all.trim()) throw Object.assign(new Error("safety"), { code: 451 });
-  return all;
 }
 
 export function parseReply(s: string): { vi: string; zh: string; fix: string; tip: string; raw: string } {
@@ -207,6 +348,8 @@ export function cuteError(code?: number, msg?: string): string {
   if (msg === "no-key") return "现在还不能聊天。过一会儿再来找我练吧。";
   if (msg === "offline") return "好像没连上网。检查一下网络，我们再聊。";
   if (msg === "abort") return "好，这句先停下。";
+  if (msg === "timeout" || code === 408) return "这句话想得有点久。点「重试」再试一次吧。";
+  if (msg === "empty") return "我这边有点卡壳。稍等再试一次就好。";
   if (msg === "safety" || code === 451) return "这个话题我们先不聊啦。换一句越南语，继续练习好不好？";
   if (code === 429) return "今天找我的朋友有点多，我要歇一口气。稍后再来，或明天再聊也可以。";
   if (code && code >= 500) return "我这边有点卡壳。稍等再试一次就好。";

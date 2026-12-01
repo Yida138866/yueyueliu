@@ -101,6 +101,21 @@ function hasMic(): boolean {
   try { return !!(typeof window !== "undefined" && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)); } catch { return false; }
 }
 
+
+function TypingDots({ label }: { label: string }) {
+  return (
+    <div className="yll-chat-wait" aria-live="polite" aria-label={label} style={{ display: "flex", gap: 5, alignItems: "center", padding: "8px 4px" }}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} style={{
+          width: 7, height: 7, borderRadius: 99, background: "var(--accent, #e85a8c)",
+          animation: `yll-dot 1s ease-in-out ${i * 0.16}s infinite`,
+        }} />
+      ))}
+      <style>{`@keyframes yll-dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-4px);opacity:1}}`}</style>
+    </div>
+  );
+}
+
 export function ChatSheet({ onClose }: { onClose: () => void }) {
   const T = useT();
   const pet = usePet();
@@ -115,32 +130,40 @@ export function ChatSheet({ onClose }: { onClose: () => void }) {
   const [left, setLeft] = useState(chatLeft);
   const [listening, setListening] = useState(false);
   const [stream, setStream] = useState("");
+  const [canRetry, setCanRetry] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const recRef = useRef<any>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const lastUser = useRef("");
 
   useEffect(() => { setMsgs(chatHistory(pet.buddyId)); }, [pet.buddyId]);
   useEffect(() => { const el = box.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs, stream, busy]);
   useEffect(() => () => { abortRef.current?.abort(); stopSpeak(); try { recRef.current?.stop(); } catch { /* */ } }, []);
 
-  const send = async (text: string) => {
+  const send = async (text: string, opts?: { reuseUser?: boolean }) => {
     const t = text.trim();
     if (!t || busy) return;
     setErr("");
+    setCanRetry(false);
     if (!hasAi()) { setErr(T(cuteError(0, "no-key"))); return; }
-    if (!canSendChat()) { setErr(T("今天已经聊得够多啦，明天再来找我练吧。今天最多 ") + CHAT_DAILY_CAP + T(" 句。")); return; }
-    const user: ChatMsg = { role: "user", text: t, at: Date.now(), mode };
-    const list = pushChat(pet.buddyId, user);
-    setMsgs(list);
-    setDraft("");
-    setLeft(chatLeft());
+    if (!opts?.reuseUser) {
+      if (!canSendChat()) { setErr(T("今天已经聊得够多啦，明天再来找我练吧。今天最多 ") + CHAT_DAILY_CAP + T(" 句。")); return; }
+      const user: ChatMsg = { role: "user", text: t, at: Date.now(), mode };
+      const list = pushChat(pet.buddyId, user);
+      setMsgs(list);
+      setDraft("");
+      setLeft(chatLeft());
+    }
+    lastUser.current = t;
     setBusy(true);
     setMood("think");
     setStream("");
     const ac = new AbortController();
     abortRef.current = ac;
     const sys = systemPrompt(pet.buddyId, mode, scene, pet.name || meta.name);
-    const turns = [...turnsForSend(pet.buddyId).slice(0, -1), { role: "user" as const, text: t }];
+    const turns = opts?.reuseUser
+      ? turnsForSend(pet.buddyId)
+      : [...turnsForSend(pet.buddyId).slice(0, -1), { role: "user" as const, text: t }];
     try {
       const { text: reply } = await streamChat(sys, turns, (all) => setStream(all), ac.signal);
       const clean = (reply || "").trim() || cuteError();
@@ -157,7 +180,12 @@ export function ChatSheet({ onClose }: { onClose: () => void }) {
         setMsgs(pushChat(pet.buddyId, { role: "model", text: clean, at: Date.now(), mode }));
         setStream("");
         setMood("idle");
-      } else { setErr(T(cuteError(e?.code, e?.message))); setMood("idle"); setStream(""); }
+      } else {
+        setErr(T(cuteError(e?.code, e?.message)));
+        setMood("idle");
+        setStream("");
+        setCanRetry(true);
+      }
     } finally {
       setBusy(false);
       abortRef.current = null;
@@ -224,8 +252,15 @@ export function ChatSheet({ onClose }: { onClose: () => void }) {
         ) : null}
         {msgs.map((m, i) => <Bubble key={m.at + "-" + i} msg={m} />)}
         {stream ? <Bubble msg={{ role: "model", text: stream, at: 0 }} live /> : null}
-        {busy && !stream ? <div className="yll-chat-wait muted">{T("我在想…")}</div> : null}
-        {err ? <div className="yll-chat-err">{err}</div> : null}
+        {busy && !stream ? <TypingDots label={T("我在想…")} /> : null}
+        {err ? (
+          <div className="yll-chat-err" style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <span style={{ flex: 1 }}>{err}</span>
+            {canRetry ? (
+              <button type="button" className="kbtn pri" onClick={() => send(lastUser.current, { reuseUser: true })}>重试 · Thử lại</button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="yll-chat-chips">

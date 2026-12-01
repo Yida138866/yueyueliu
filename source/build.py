@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bundle the site into the GitHub Pages root (repo/)."""
-import json, os, shutil, subprocess, re, sys
+import json, os, shutil, subprocess, re, sys, hashlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent  # source/
 REPO = ROOT.parent
@@ -83,8 +83,9 @@ sys.stderr.write(r.stderr)
 if r.returncode != 0:
     sys.exit(r.returncode)
 print("app.js", (assets/"app.js").stat().st_size)
+app_v = hashlib.sha1((assets/"app.js").read_bytes()).hexdigest()[:10]
 
-html = r'''<!DOCTYPE html>
+html = f'''<!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8"/>
@@ -106,7 +107,7 @@ html = r'''<!DOCTYPE html>
 <div id="root"></div>
 <noscript>请打开 JavaScript 后再访问「越来越溜」。</noscript>
 <script src="./assets/data.js"></script>
-<script src="./assets/app.js"></script>
+<script src="./assets/app.js?v={app_v}"></script>
 </body>
 </html>
 '''

@@ -6,6 +6,7 @@ import { usePet, pickBuddy, canDaily, takeDaily, setMuted, setHidden, setMinimiz
 import { LESSONS, type Vocab } from "./lesson";
 import { lessonProg, lessonDoneCount, progress } from "./progress";
 import { slug } from "./pron";
+import { ChatSheet } from "./chatui";
 
 declare const YLL_PRON: { tones: { id: string; name: string }[]; toneBases: { base: string; items: [string, string][] }[] };
 
@@ -87,6 +88,7 @@ export function BuddyDock() {
   const [bubble, setBubble] = useState("");
   const [bubbleMood, setBubbleMood] = useState<"happy" | "think">("think");
   const [choosing, setChoosing] = useState(false);
+  const [chat, setChat] = useState(false);
   const teacher = typeof location !== "undefined" && (location.search.includes("teacher=1") || (location.hash || "").startsWith("#/teacher"));
 
   useEffect(() => {
@@ -122,8 +124,9 @@ export function BuddyDock() {
   return (
     <>
       {choosing || !pet.picked ? <Chooser required={!pet.picked} onClose={() => setChoosing(false)} /> : null}
+      {chat ? <ChatSheet onClose={() => setChat(false)} /> : null}
 
-      {pet.hidden ? (
+      {chat ? null : pet.hidden ? (
         <button type="button" className="bb-peek" title={T("显示学习伙伴")} aria-label={T("显示学习伙伴")} onClick={() => setHidden(false)}>伙伴</button>
       ) : (
         <div className={"bb-dock" + (pet.minimized ? " min" : "")}>
@@ -134,7 +137,7 @@ export function BuddyDock() {
                   <button className="kbtn" onClick={() => setView("home")}>← {T("返回")}</button>
                 </div>
               ) : null}
-              {view === "home" ? <MenuHome onGo={go} onView={openMenu} onClose={closeMenu} /> : null}
+              {view === "home" ? <MenuHome onGo={go} onView={openMenu} onClose={closeMenu} onChat={() => { closeMenu(); setChat(true); }} /> : null}
               {view === "phrase" ? <PhraseView /> : null}
               {view === "review" ? <ReviewView /> : null}
               {view === "tone" ? <ToneView /> : null}
@@ -172,7 +175,7 @@ export function BuddyDock() {
   );
 }
 
-function MenuHome({ onGo, onView, onClose }: { onGo: (h: string) => void; onView: (v: View) => void; onClose: () => void }) {
+function MenuHome({ onGo, onView, onClose, onChat }: { onGo: (h: string) => void; onView: (v: View) => void; onClose: () => void; onChat: () => void }) {
   const T = useT();
   const pet = usePet();
   const meta = buddyMeta(pet.buddyId);
@@ -189,7 +192,10 @@ function MenuHome({ onGo, onView, onClose }: { onGo: (h: string) => void; onView
           <div className="muted">Lv.{lv} · ⭐ {pet.stars} · 🔥 {pet.streak}{T("天")}</div>
         </div>
       </div>
-      <button className="bb-item pri" onClick={() => { if (canDaily()) onView("checkin"); else if (task.href) onGo(task.href); else onView("checkin"); }}>
+      <button className="bb-item pri" onClick={onChat}>
+        <span>💬</span><span><b>{T("和我聊天")}</b><i>{T("用越南语练对话，我会轻轻纠正。")}</i></span>
+      </button>
+      <button className="bb-item" onClick={() => { if (canDaily()) onView("checkin"); else if (task.href) onGo(task.href); else onView("checkin"); }}>
         <span>📌</span><span><b>{T("今日任务")}</b><i>{T(task.label)}</i></span>
       </button>
       {last ? (

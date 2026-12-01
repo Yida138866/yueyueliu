@@ -8,6 +8,27 @@ os.chdir(ROOT)
 assets = REPO / "assets"
 assets.mkdir(exist_ok=True)
 
+# generated, gitignored AI pack (obfuscated; injected from env at build)
+def write_ai_cfg():
+    import base64
+    key = os.environ.get("GEMINI_API_KEY") or ""
+    b = base64.b64encode(key.encode("utf-8")).decode("ascii") if key else ""
+    chunks = []
+    if b:
+        n = 7
+        size = max(1, (len(b) + n - 1) // n)
+        chunks = [b[i:i + size] for i in range(0, len(b), size)]
+    dest = ROOT / "src" / "_cfg.gen.ts"
+    dest.write_text(
+        "// generated at build; do not edit\nexport const YLL_AI_PACK: string[] = "
+        + json.dumps(chunks)
+        + ";\n",
+        encoding="utf-8",
+    )
+    print("ai cfg", "ok" if key else "missing", "parts", len(chunks))
+
+write_ai_cfg()
+
 # data.js
 pron = json.loads((ROOT/"data/pron.json").read_text(encoding="utf-8"))
 lessons = json.loads((ROOT/"data/lessons.json").read_text(encoding="utf-8"))

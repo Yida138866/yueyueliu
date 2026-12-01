@@ -293,6 +293,17 @@ export function ChatSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
+
+/** Speak the Vietnamese reply, then a Vietnamese follow-up tip if present. Skip Chinese-only tips (wrong voice). */
+function spokenChatVi(vi: string, tip?: string): string {
+  const a = (vi || "").trim();
+  const b = (tip || "").trim();
+  if (b && /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/.test(b) && !/^[\u4e00-\u9fff\s「」“”‘’。，、？！：；…—\-·（）()]+$/.test(b)) {
+    return a ? a + "\n" + b : b;
+  }
+  return a;
+}
+
 function Bubble({ msg, live }: { msg: ChatMsg; live?: boolean }) {
   const T = useT();
   if (msg.role === "user") {
@@ -308,13 +319,13 @@ function Bubble({ msg, live }: { msg: ChatMsg; live?: boolean }) {
         <>
           {vi ? (
             <div className="row" style={{ alignItems: "flex-start" }}>
-              {!live || p.vi ? <Play text={p.vi || vi} /> : <span className="play" aria-hidden="true">…</span>}
+              {!live || p.vi ? <Play text={spokenChatVi(p.vi || vi, p.tip)} /> : <span className="play" aria-hidden="true">…</span>}
               <div className="vi" style={{ fontSize: 17 }}>{vi}</div>
             </div>
           ) : <div className="muted">{live ? T("正在写…") : ""}</div>}
           {p.zh ? <div className="zh">{p.zh}</div> : null}
           {showFix ? <div className="yll-fix"><b>{T("轻轻纠正")}</b> {p.fix}</div> : null}
-          {p.tip ? <div className="muted" style={{ marginTop: 4 }}>{p.tip}</div> : null}
+          {p.tip ? <div className="yll-chat-tip vi" style={{ fontSize: 17, marginTop: 6 }}>{p.tip}</div> : null}
         </>
       ) : (
         <div>{msg.text}</div>

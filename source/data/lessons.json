@@ -2528,5 +2528,1870 @@
         "audio": "e10_04"
       }
     ]
+  },
+  {
+    "id": 11,
+    "slug": "dinner-bill",
+    "title": "下班后点餐结账",
+    "titleVi": "Gọi món và thanh toán sau giờ làm",
+    "goal": "学会在河内餐厅订位、点粉和咖啡、说明忌口，以及分开结账、转账和要账单。用语按职场同事、下班聚餐来写。",
+    "vocab": [
+      {
+        "vi": "đặt bàn",
+        "zh": "订位、预订座位",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình đã đặt bàn lúc bảy giờ.",
+        "exZh": "我已经订了七点的位子。",
+        "audio": ""
+      },
+      {
+        "vi": "thực đơn",
+        "zh": "菜单",
+        "hv": "菜单",
+        "pos": "名词",
+        "ex": "Cho mình xem thực đơn với.",
+        "exZh": "让我看一下菜单。",
+        "audio": ""
+      },
+      {
+        "vi": "bát",
+        "zh": "碗（量词，北部常用）。南部点粉多说 tô。",
+        "hv": "",
+        "pos": "量词",
+        "ex": "Một bát phở bò.",
+        "exZh": "一碗牛肉粉。",
+        "audio": ""
+      },
+      {
+        "vi": "phở bò",
+        "zh": "牛肉粉",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Mình gọi một bát phở bò, ít cay.",
+        "exZh": "我要一碗牛肉粉，少辣。",
+        "audio": ""
+      },
+      {
+        "vi": "cà phê trứng",
+        "zh": "蛋咖啡（河内特色）",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Cho mình một ly cà phê trứng.",
+        "exZh": "给我一杯蛋咖啡。",
+        "audio": ""
+      },
+      {
+        "vi": "ít cay",
+        "zh": "少辣、微辣",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Ít cay thôi ạ.",
+        "exZh": "少辣就好。",
+        "audio": ""
+      },
+      {
+        "vi": "không hành",
+        "zh": "不要葱（点粉时常说）",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Một bát phở gà không hành ạ.",
+        "exZh": "一碗鸡肉粉，不要葱。",
+        "audio": ""
+      },
+      {
+        "vi": "quẩy",
+        "zh": "油条（常配河粉）",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Thêm quẩy ạ.",
+        "exZh": "请加油条。",
+        "audio": ""
+      },
+      {
+        "vi": "tính tiền",
+        "zh": "结账",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Anh ơi, tính tiền ạ.",
+        "exZh": "你好，结账。",
+        "audio": ""
+      },
+      {
+        "vi": "thanh toán riêng",
+        "zh": "分开付、各付各的",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Thanh toán riêng được không ạ?",
+        "exZh": "可以分开付吗？",
+        "audio": ""
+      },
+      {
+        "vi": "hóa đơn",
+        "zh": "账单、发票",
+        "hv": "发票",
+        "pos": "名词",
+        "ex": "Cho mình hóa đơn ạ.",
+        "exZh": "请给我账单。",
+        "audio": ""
+      },
+      {
+        "vi": "chuyển khoản",
+        "zh": "转账（常扫店家二维码）",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình chuyển khoản được không?",
+        "exZh": "可以转账吗？",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "下班后在粉店吃饭结账",
+      "scene": "平日晚上，Linh 和下班的同事 Hải 在河内一家粉店吃饭。店员是一位男士。",
+      "lines": [
+        {
+          "s": "M",
+          "name": "Hải",
+          "vi": "Tan tầm muộn thế, may mình đã đặt bàn lúc bảy giờ.",
+          "zh": "下班这么晚，幸好我订了七点的位子。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Cảm ơn bạn. Cho mình xem thực đơn với.",
+          "zh": "谢谢。让我看一下菜单。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Hải",
+          "vi": "Mình gọi một bát phở bò, ít cay, thêm quẩy.",
+          "zh": "我要一碗牛肉粉，少辣，再加油条。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Anh ơi, cho mình một bát phở gà không hành, với một ly cà phê trứng ạ.",
+          "zh": "你好，给我一碗鸡肉粉不要葱，再来一杯蛋咖啡。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Anh ơi, tính tiền ạ. Thanh toán riêng được không ạ?",
+          "zh": "你好，结账。可以分开付吗？",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Nhân viên",
+          "vi": "Được ạ. Phần của chị hết một trăm năm mươi lăm nghìn.",
+          "zh": "可以。您这边一共十五万五千。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Mình chuyển khoản được không? Cho mình hóa đơn luôn ạ.",
+          "zh": "可以转账吗？顺便把账单给我。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "点餐量词：北部用 bát，南部常用 tô",
+        "body": "在河内点粉，最自然的是「Cho mình một bát phở bò ạ」。南部和不少菜单上会写成 tô phở，意思一样，本站以北部为准。不想要葱或香菜，直接补 không hành / không rau thơm；少辣说 ít cay，完全不辣说 không cay。",
+        "ex": [
+          {
+            "vi": "Cho mình một bát phở bò, ít cay, thêm quẩy ạ.",
+            "zh": "给我一碗牛肉粉，少辣，再加油条。"
+          },
+          {
+            "vi": "Một bát phở gà không hành ạ.",
+            "zh": "一碗鸡肉粉，不要葱。"
+          }
+        ]
+      },
+      {
+        "title": "结账：tính tiền、thanh toán riêng、hóa đơn",
+        "body": "叫服务员结账，常用「Anh/Chị ơi, tính tiền ạ」。同事聚餐要各付各的，说 thanh toán riêng 或 tính riêng。要账单或发票说 cho mình hóa đơn ạ。河内小店现金和扫码转账都很常见，一般不强制给小费；若要请对方，直接说「Bữa này mình mời」。",
+        "ex": [
+          {
+            "vi": "Anh ơi, tính tiền ạ. Thanh toán riêng được không?",
+            "zh": "结账。可以分开付吗？"
+          },
+          {
+            "vi": "Bữa này mình mời, không cần thanh toán riêng.",
+            "zh": "这顿我请，不用分开付。"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "đặt bàn",
+            "订位"
+          ],
+          [
+            "tính tiền",
+            "结账"
+          ],
+          [
+            "hóa đơn",
+            "账单、发票"
+          ],
+          [
+            "ít cay",
+            "少辣"
+          ],
+          [
+            "không hành",
+            "不要葱"
+          ],
+          [
+            "cà phê trứng",
+            "蛋咖啡"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "在河内点「一碗牛肉粉」，最符合北部习惯的说法是？",
+        "o": [
+          "Cho mình một bát phở bò ạ.",
+          "Cho mình một tô phở bò ạ.",
+          "Cho mình một ly phở bò ạ."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "想叫服务员结账，可以说：Anh ơi, ____ ạ.",
+        "a": "tính tiền",
+        "hint": "两个词，动词「结账」"
+      },
+      {
+        "type": "order",
+        "q": "排成「可以分开付吗？」",
+        "words": [
+          "Thanh toán",
+          "riêng",
+          "được",
+          "không",
+          "ạ"
+        ],
+        "a": "Thanh toán riêng được không ạ?"
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Cho mình một bát phở bò, ít cay ạ.",
+        "a": "Cho mình một bát phở bò, ít cay ạ.",
+        "audio": ""
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "grab-directions",
+    "title": "叫车与问路",
+    "titleVi": "Gọi Grab và hỏi đường",
+    "goal": "学会向路人问路，以及叫 Grab 或出租车、说明上车地点、请司机转弯或靠边停，并问车费。",
+    "vocab": [
+      {
+        "vi": "hỏi đường",
+        "zh": "问路",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Chị ơi, cho mình hỏi đường ạ.",
+        "exZh": "你好，请问怎么走？",
+        "audio": ""
+      },
+      {
+        "vi": "đi thẳng",
+        "zh": "直行",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Đi thẳng hai khối rồi rẽ trái.",
+        "exZh": "直行两个街区再左转。",
+        "audio": ""
+      },
+      {
+        "vi": "rẽ phải",
+        "zh": "右转。左转是 rẽ trái。",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Nhờ anh rẽ phải ở đèn đỏ.",
+        "exZh": "麻烦到红绿灯往右拐。",
+        "audio": ""
+      },
+      {
+        "vi": "đèn đỏ",
+        "zh": "红绿灯、红灯路口",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Rẽ phải ở đèn đỏ ạ.",
+        "exZh": "到红绿灯往右拐。",
+        "audio": ""
+      },
+      {
+        "vi": "gần đây",
+        "zh": "附近、很近",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Hồ Hoàn Kiếm gần đây lắm.",
+        "exZh": "还剑湖很近。",
+        "audio": ""
+      },
+      {
+        "vi": "đặt xe Grab",
+        "zh": "叫一辆 Grab",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mình vừa đặt xe Grab.",
+        "exZh": "我刚叫了 Grab。",
+        "audio": ""
+      },
+      {
+        "vi": "tài xế",
+        "zh": "司机",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Tài xế bảo năm phút nữa đến.",
+        "exZh": "司机说再过五分钟到。",
+        "audio": ""
+      },
+      {
+        "vi": "đón",
+        "zh": "接（人上车）",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Đón mình ở cổng số 2 nhé.",
+        "exZh": "请在 2 号门接我。",
+        "audio": ""
+      },
+      {
+        "vi": "ghim vị trí",
+        "zh": "在地图上钉定位",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Nhớ ghim đúng vị trí.",
+        "exZh": "记得把定位钉准。",
+        "audio": ""
+      },
+      {
+        "vi": "tắc đường",
+        "zh": "堵车",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Hôm nay hơi tắc đường.",
+        "exZh": "今天有点堵。",
+        "audio": ""
+      },
+      {
+        "vi": "xuống xe",
+        "zh": "下车",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình xuống xe ở đây được ạ.",
+        "exZh": "我在这儿下车就行。",
+        "audio": ""
+      },
+      {
+        "vi": "bao nhiêu tiền",
+        "zh": "多少钱",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Chuyến này bao nhiêu tiền?",
+        "exZh": "这一趟多少钱？",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "问路之后叫 Grab",
+      "scene": "傍晚，Linh 在河内街边先向路人问路，随后叫了 Grab 去还剑湖附近。",
+      "lines": [
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Chị ơi, từ đây ra Hồ Hoàn Kiếm đi đường nào ạ?",
+          "zh": "你好，从这里去还剑湖怎么走？",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Một chị",
+          "vi": "Đi thẳng hai khối, rồi rẽ trái. Gần đây lắm.",
+          "zh": "直行两个街区，再左转。很近的。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Cảm ơn chị. Mình gọi xe cho nhanh, trời sắp mưa.",
+          "zh": "谢谢。我叫车会快些，天快下雨了。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Mình vừa đặt xe Grab. Anh đón mình ở cổng số 2 nhé, mình đã ghim vị trí.",
+          "zh": "我刚叫了 Grab。请在 2 号门接我，定位已经钉好了。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Anh ơi, mình xuống gần phố Đinh Tiên Hoàng ạ. Nhờ anh rẽ phải ở đèn đỏ.",
+          "zh": "师傅，我在丁先皇街附近下。麻烦到红绿灯往右拐。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Tài xế",
+          "vi": "Được. Hôm nay hơi tắc đường, mình đi đường vòng cho nhanh.",
+          "zh": "好。今天有点堵，我绕一下会快些。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Ở đây được ạ, anh dừng bên phải giúp mình. Chuyến này bao nhiêu tiền?",
+          "zh": "这里就行，请停在右边。这一趟多少钱？",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Tài xế",
+          "vi": "Ứng dụng đã tính rồi, sáu mươi nghìn ạ.",
+          "zh": "软件里已经算好了，六万。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "问路：先称呼，再问 đi đường nào",
+        "body": "向陌生人问路，先说 Anh/Chị ơi，再问「từ đây đến … đi đường nào ạ」。指路由 đi thẳng、rẽ trái / rẽ phải、ở đèn đỏ、gần đây。句末加 ạ 更礼貌。听清以后重复一遍关键转折，比较稳妥。",
+        "ex": [
+          {
+            "vi": "Chị ơi, từ đây ra Hồ Hoàn Kiếm đi đường nào ạ?",
+            "zh": "你好，从这里去还剑湖怎么走？"
+          },
+          {
+            "vi": "Đi thẳng hai khối, rồi rẽ trái.",
+            "zh": "直行两个街区，再左转。"
+          }
+        ]
+      },
+      {
+        "title": "叫车：đón、ghim vị trí、dừng đây",
+        "body": "河内常用 Grab、Be 或 Xanh SM。上车前核对车牌和司机头像，并在应用里把定位钉准（ghim vị trí）。告诉司机接人地点可说「Đón mình ở cổng số 2」。要下车说「Anh dừng đây được ạ」或「Mình xuống ở đây ạ」。用应用叫的车，车费多半已在软件里；若是路边出租车，再问「Chuyến này bao nhiêu tiền?」。",
+        "ex": [
+          {
+            "vi": "Đón mình ở cổng số 2 nhé.",
+            "zh": "请在 2 号门接我。"
+          },
+          {
+            "vi": "Anh dừng bên phải giúp mình.",
+            "zh": "请帮我停在右边。"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "hỏi đường",
+            "问路"
+          ],
+          [
+            "rẽ phải",
+            "右转"
+          ],
+          [
+            "tài xế",
+            "司机"
+          ],
+          [
+            "đón",
+            "接人上车"
+          ],
+          [
+            "tắc đường",
+            "堵车"
+          ],
+          [
+            "bao nhiêu tiền",
+            "多少钱"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "想请司机「在这里停车下车」，哪一句最自然？",
+        "o": [
+          "Anh dừng đây được ạ.",
+          "Anh đi thẳng mãi ạ.",
+          "Anh tính tiền trước ạ."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "问这一趟多少钱：Chuyến này ____?",
+        "a": "bao nhiêu tiền",
+        "hint": "三个词，本站北部价钱问法"
+      },
+      {
+        "type": "order",
+        "q": "排成「麻烦到红绿灯往右拐。」",
+        "words": [
+          "Nhờ",
+          "anh",
+          "rẽ phải",
+          "ở",
+          "đèn đỏ"
+        ],
+        "a": "Nhờ anh rẽ phải ở đèn đỏ."
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Đón mình ở cổng số 2 nhé.",
+        "a": "Đón mình ở cổng số 2 nhé.",
+        "audio": ""
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "compliments-date",
+    "title": "夸奖与邀约",
+    "titleVi": "Khen ngợi và mở lời hẹn",
+    "goal": "学会得体地夸奖对方、提出一起吃晚饭或喝咖啡，以及礼貌地答应或婉拒。语气按成年人交往来写，不轻浮。",
+    "vocab": [
+      {
+        "vi": "khen",
+        "zh": "夸奖、称赞",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình không khen cho có tiếng.",
+        "exZh": "我不是随口夸一句。",
+        "audio": ""
+      },
+      {
+        "vi": "trông",
+        "zh": "看起来、显得",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Trông bạn hôm nay rất có thần.",
+        "exZh": "你今天看起来很有精神。",
+        "audio": ""
+      },
+      {
+        "vi": "lịch sự",
+        "zh": "得体、体面、有礼貌",
+        "hv": "",
+        "pos": "形容词",
+        "ex": "Chiếc áo này trông lịch sự quá.",
+        "exZh": "这件衣服看上去很得体。",
+        "audio": ""
+      },
+      {
+        "vi": "ấn tượng",
+        "zh": "印象；令人印象深刻",
+        "hv": "印象",
+        "pos": "名词",
+        "ex": "Mình ấn tượng với phần bạn trình bày.",
+        "exZh": "你讲的那部分让我印象很深。",
+        "audio": ""
+      },
+      {
+        "vi": "rảnh",
+        "zh": "有空",
+        "hv": "",
+        "pos": "形容词",
+        "ex": "Cuối tuần bạn rảnh không?",
+        "exZh": "周末你有空吗？",
+        "audio": ""
+      },
+      {
+        "vi": "mời",
+        "zh": "邀请；请客",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình muốn mời bạn đi ăn tối.",
+        "exZh": "想请你吃晚饭。",
+        "audio": ""
+      },
+      {
+        "vi": "đi ăn tối",
+        "zh": "去吃晚饭",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mời bạn đi ăn tối, ở quán gần Hồ Tây.",
+        "exZh": "请你吃晚饭，在西湖附近那家店。",
+        "audio": ""
+      },
+      {
+        "vi": "đi uống cà phê",
+        "zh": "去喝咖啡",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Hay mình đi uống cà phê trước?",
+        "exZh": "或者我们先去喝杯咖啡？",
+        "audio": ""
+      },
+      {
+        "vi": "đồng ý",
+        "zh": "同意、答应",
+        "hv": "同意",
+        "pos": "动词",
+        "ex": "Mình đồng ý, tối thứ bảy được không?",
+        "exZh": "我答应，周六晚上可以吗？",
+        "audio": ""
+      },
+      {
+        "vi": "từ chối",
+        "zh": "拒绝、婉拒",
+        "hv": "拒绝",
+        "pos": "动词",
+        "ex": "Mình xin phép từ chối, nhưng cảm ơn bạn.",
+        "exZh": "我想婉拒，但还是谢谢你。",
+        "audio": ""
+      },
+      {
+        "vi": "giữ khoảng cách bạn bè",
+        "zh": "保持朋友之间的距离",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Hiện tại mình muốn giữ khoảng cách bạn bè.",
+        "exZh": "眼下我想保持朋友之间的距离。",
+        "audio": ""
+      },
+      {
+        "vi": "hẹn lần khác",
+        "zh": "改日再约",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Tuần này mình bận, mình xin hẹn lần khác.",
+        "exZh": "这周我忙，想改日再约。",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "活动结束后提出晚饭邀约",
+      "scene": "一次工作分享结束后，Nam 和 Linh 在会场外说话。两人都是成年人，语气自然、有分寸。",
+      "lines": [
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Hôm nay bạn trình bày rất tự tin. Mình ấn tượng thật.",
+          "zh": "你今天讲得很从容，我印象很深。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Cảm ơn bạn. Áo của bạn cũng hợp, trông lịch sự quá.",
+          "zh": "谢谢。你这件衣服也很合适，看上去很得体。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Cuối tuần bạn rảnh không? Mình muốn mời bạn đi ăn tối, ở một quán gần Hồ Tây.",
+          "zh": "周末你有空吗？想请你吃晚饭，在西湖附近一家店。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Mình cũng muốn đi. Tối thứ bảy được không?",
+          "zh": "我也想去。周六晚上可以吗？",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Được. Mình nhắn địa chỉ cho bạn. Không cần khách sáo, mình mời.",
+          "zh": "好。我把地址发给你。不用客气，我请客。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Vậy mình nhận lời. Cảm ơn Nam, mình mong đến cuối tuần.",
+          "zh": "那我就答应了。谢谢，我还挺期待这个周末的。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "邀约：rảnh không + mời bạn đi…",
+        "body": "先问对方有没有空，再说明时间和地点，比只说「đi chơi không」更像成年人的邀约。常用：「Cuối tuần bạn rảnh không? Mình muốn mời bạn đi ăn tối / đi uống cà phê。」答应可说「Mình cũng muốn đi」并补上具体时间。若对方请客，不必反复推让，说「Vậy mình nhận lời, cảm ơn bạn」即可。",
+        "ex": [
+          {
+            "vi": "Cuối tuần bạn rảnh không? Mình muốn mời bạn đi ăn tối.",
+            "zh": "周末你有空吗？想请你吃晚饭。"
+          },
+          {
+            "vi": "Mình cũng muốn đi. Tối thứ bảy được không?",
+            "zh": "我也想去。周六晚上可以吗？"
+          }
+        ]
+      },
+      {
+        "title": "婉拒可以清楚、不必编理由",
+        "body": "如果只是时间不方便，说「Tuần này mình bận, mình xin phép hẹn lần khác。」如果不想发展恋爱关系，不必找假借口，清楚而客气即可：「Mình cảm ơn bạn, nhưng hiện tại mình muốn giữ khoảng cách bạn bè ạ。」夸奖宜具体（讲得从容、衣服合身），比空泛的「đẹp quá」更得体。",
+        "ex": [
+          {
+            "vi": "Tuần này mình bận, mình xin phép hẹn lần khác.",
+            "zh": "这周我忙，想改日再约。"
+          },
+          {
+            "vi": "Mình cảm ơn bạn, nhưng hiện tại mình muốn giữ khoảng cách bạn bè ạ.",
+            "zh": "谢谢你，但眼下我想保持朋友之间的距离。"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "rảnh",
+            "有空"
+          ],
+          [
+            "mời",
+            "邀请；请客"
+          ],
+          [
+            "đi ăn tối",
+            "去吃晚饭"
+          ],
+          [
+            "đồng ý",
+            "同意"
+          ],
+          [
+            "từ chối",
+            "婉拒"
+          ],
+          [
+            "lịch sự",
+            "得体、体面"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "不想发展恋爱关系、又希望语气得体，哪一句最合适？",
+        "o": [
+          "Mình cảm ơn bạn, nhưng hiện tại mình muốn giữ khoảng cách bạn bè ạ.",
+          "Bạn không đẹp, mình không muốn đi.",
+          "Mình không rảnh suốt đời."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "问对方周末有没有空：Cuối tuần bạn ____ không?",
+        "a": "rảnh",
+        "hint": "一个词，表示「有空」"
+      },
+      {
+        "type": "order",
+        "q": "排成「想请你吃晚饭。」",
+        "words": [
+          "Mình",
+          "muốn",
+          "mời",
+          "bạn",
+          "đi ăn tối"
+        ],
+        "a": "Mình muốn mời bạn đi ăn tối."
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Cuối tuần bạn rảnh không?",
+        "a": "Cuối tuần bạn rảnh không?",
+        "audio": ""
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "texting-partner",
+    "title": "和对象发消息",
+    "titleVi": "Nhắn tin với người yêu",
+    "goal": "学会和交往对象发消息：报平安、说想你、通知会晚到、道晚安。亲近但得体，不含暧昧露骨内容。",
+    "vocab": [
+      {
+        "vi": "người yêu",
+        "zh": "对象、男/女朋友",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Nam là người yêu của Linh.",
+        "exZh": "Nam 是 Linh 的对象。",
+        "audio": ""
+      },
+      {
+        "vi": "nhắn tin",
+        "zh": "发消息、发短信",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình nhắn tin cho bạn lúc tan tầm.",
+        "exZh": "我下班时给你发消息。",
+        "audio": ""
+      },
+      {
+        "vi": "về đến nhà",
+        "zh": "到家了",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mình vừa về đến nhà.",
+        "exZh": "我刚到家。",
+        "audio": ""
+      },
+      {
+        "vi": "nhớ",
+        "zh": "想念（某人）",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình cũng nhớ anh.",
+        "exZh": "我也想你。",
+        "audio": ""
+      },
+      {
+        "vi": "đang nghĩ đến",
+        "zh": "正在想着（某人）",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Đang nghĩ đến bạn.",
+        "exZh": "正想着你。",
+        "audio": ""
+      },
+      {
+        "vi": "đến muộn",
+        "zh": "晚到",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mình có thể đến muộn khoảng mười lăm phút.",
+        "exZh": "我可能会晚到大约十五分钟。",
+        "audio": ""
+      },
+      {
+        "vi": "không sao",
+        "zh": "没关系",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Không sao, mình ngồi đợi.",
+        "exZh": "没关系，我坐着等。",
+        "audio": ""
+      },
+      {
+        "vi": "lát nữa",
+        "zh": "稍后、过一会儿",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mình đang họp, lát nữa gọi lại nhé.",
+        "exZh": "我在开会，稍后再打给你。",
+        "audio": ""
+      },
+      {
+        "vi": "chúc ngủ ngon",
+        "zh": "晚安、睡个好觉",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Chúc ngủ ngon, mai gặp.",
+        "exZh": "晚安，明天见。",
+        "audio": ""
+      },
+      {
+        "vi": "mai gặp",
+        "zh": "明天见",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mai gặp ở quán cũ nhé.",
+        "exZh": "明天见，还在那家店。",
+        "audio": ""
+      },
+      {
+        "vi": "thương",
+        "zh": "心疼、心疼地喜欢（比 yêu 日常、分量稍轻）",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Anh thương em, nhớ ăn cơm.",
+        "exZh": "我心疼你，记得吃饭。",
+        "audio": ""
+      },
+      {
+        "vi": "yêu",
+        "zh": "爱（分量较重，不宜第一次见面就说）",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Anh yêu em, nhưng không cần nói mỗi tin nhắn.",
+        "exZh": "我爱你，但不必每条消息都说。",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "晚上和对象互报行程",
+      "scene": "Linh 和 Nam 已经在交往。晚饭后各自回家，两人在发消息。后半段开始用 anh / em 称呼。",
+      "lines": [
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Mình vừa về đến nhà. Hôm nay vui thật.",
+          "zh": "我刚到家。今天真的很开心。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Mình cũng vậy. Đang nghĩ đến bạn.",
+          "zh": "我也是。正想着你。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Mình cũng nhớ anh. Mai tan tầm mình gặp ở quán cũ nhé?",
+          "zh": "我也想你。明天下班还在那家店见，好吗？",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Được. À, họp hơi kéo dài, mình có thể đến muộn khoảng mười lăm phút.",
+          "zh": "好。对了，会议可能超时，我会晚大概十五分钟。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Không sao, mình ngồi đợi. Nhớ ăn tối, đừng chỉ uống cà phê.",
+          "zh": "没关系，我坐着等。记得吃晚饭，别只喝咖啡。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Cảm ơn em. Chúc ngủ ngon, mai gặp.",
+          "zh": "谢谢。晚安，明天见。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "恋人之间的 anh / em，以及 nhớ、thương、yêu",
+        "body": "开始交往后，越南语里常改口称 anh / em，不一定再叫名字；北部也仍常用 mình。nhớ anh / nhớ em 就是「想你」。thương 日常、带着心疼和亲近；yêu 分量更重，不必在每条消息或第一次约会就说。报平安很常见：关于到家、晚到、先去开会，都可以短消息说清楚。",
+        "ex": [
+          {
+            "vi": "Mình cũng nhớ anh. Mai gặp ở quán cũ nhé?",
+            "zh": "我也想你。明天还在那家店见，好吗？"
+          },
+          {
+            "vi": "Mình đang họp, lát nữa gọi lại nhé.",
+            "zh": "我在开会，稍后再打给你。"
+          }
+        ]
+      },
+      {
+        "title": "改约和道晚安，短一点更自然",
+        "body": "要晚到，先说原因再给大致时间：「Họp hơi kéo dài, mình có thể đến muộn khoảng mười lăm phút。」对方回「Không sao」即可，不必道歉太长。晚上结束对话，常用「Chúc ngủ ngon, mai gặp」。工作忙时已读未回，先回一句 lát nữa gọi lại，比让对方空等更稳妥。",
+        "ex": [
+          {
+            "vi": "Mình có thể đến muộn khoảng mười lăm phút.",
+            "zh": "我可能会晚到大约十五分钟。"
+          },
+          {
+            "vi": "Chúc ngủ ngon, mai gặp.",
+            "zh": "晚安，明天见。"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "người yêu",
+            "对象"
+          ],
+          [
+            "nhắn tin",
+            "发消息"
+          ],
+          [
+            "nhớ",
+            "想念"
+          ],
+          [
+            "đến muộn",
+            "晚到"
+          ],
+          [
+            "chúc ngủ ngon",
+            "晚安"
+          ],
+          [
+            "lát nữa",
+            "稍后"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "想告诉对象「我刚到家」，哪一句最合适？",
+        "o": [
+          "Mình vừa về đến nhà.",
+          "Mình chưa ra khỏi công ty.",
+          "Mình đang tắc đường mãi."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "道晚安可以写：Chúc ____, mai gặp.",
+        "a": "ngủ ngon",
+        "hint": "两个词，表示睡个好觉"
+      },
+      {
+        "type": "order",
+        "q": "排成「我也想你。」（对男性对象）",
+        "words": [
+          "Mình",
+          "cũng",
+          "nhớ",
+          "anh"
+        ],
+        "a": "Mình cũng nhớ anh."
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Chúc ngủ ngon, mai gặp.",
+        "a": "Chúc ngủ ngon, mai gặp.",
+        "audio": ""
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "meet-the-family",
+    "title": "见家长",
+    "titleVi": "Ra mắt gia đình người ấy",
+    "goal": "学会第一次见对象父母时的问候、送礼、简单自我介绍和用餐礼貌，掌握 cháu、bác 等称呼。",
+    "vocab": [
+      {
+        "vi": "ra mắt",
+        "zh": "见家长；把对象介绍给家人",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Cuối tuần Linh ra mắt bố mẹ Nam.",
+        "exZh": "这周末 Linh 去见 Nam 的父母。",
+        "audio": ""
+      },
+      {
+        "vi": "bạn gái",
+        "zh": "女朋友。男朋友是 bạn trai。",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Đây là Linh, bạn gái con.",
+        "exZh": "这是 Linh，我女朋友。",
+        "audio": ""
+      },
+      {
+        "vi": "cháu",
+        "zh": "晚辈自称（对长辈，第一次见面很常用）",
+        "hv": "",
+        "pos": "代词",
+        "ex": "Cháu chào bố mẹ ạ.",
+        "exZh": "我向叔叔阿姨问好。",
+        "audio": ""
+      },
+      {
+        "vi": "bác",
+        "zh": "叔伯/父辈称呼；长辈也可自称 bác",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Cháu mang chút quà, bác vui lòng nhận cho ạ.",
+        "exZh": "我带了一点礼物，请您收下。",
+        "audio": ""
+      },
+      {
+        "vi": "chút quà",
+        "zh": "一点礼物",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Cháu mang chút trà và hoa quả.",
+        "exZh": "我带了一点茶和水果。",
+        "audio": ""
+      },
+      {
+        "vi": "lần đầu",
+        "zh": "第一次",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Lần đầu đến nhà, cháu hơi hồi hộp.",
+        "exZh": "第一次来家里，我有点紧张。",
+        "audio": ""
+      },
+      {
+        "vi": "đừng khách sáo",
+        "zh": "别客气",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Vào ngồi đi, đừng khách sáo.",
+        "exZh": "快进来坐，别客气。",
+        "audio": ""
+      },
+      {
+        "vi": "mời dùng cơm",
+        "zh": "请用餐",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mời cháu dùng cơm.",
+        "exZh": "请吃饭吧。",
+        "audio": ""
+      },
+      {
+        "vi": "gắp thêm",
+        "zh": "再夹一点菜",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Cứ gắp thêm, đừng ngại.",
+        "exZh": "多夹一点，别不好意思。",
+        "audio": ""
+      },
+      {
+        "vi": "ngon quá ạ",
+        "zh": "真好吃（对长辈要加 ạ）",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Món này ngon quá ạ.",
+        "exZh": "这道菜真好吃。",
+        "audio": ""
+      },
+      {
+        "vi": "xin phép về",
+        "zh": "告辞、先回去",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Cháu xin phép về ạ, mai còn đi làm.",
+        "exZh": "我先告辞了，明天还要上班。",
+        "audio": ""
+      },
+      {
+        "vi": "lễ phép",
+        "zh": "懂规矩、有礼貌",
+        "hv": "",
+        "pos": "形容词",
+        "ex": "Cứ lễ phép, nói chậm là được.",
+        "exZh": "保持礼貌，说慢一点就行。",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "第一次到对象家吃饭",
+      "scene": "周日中午，Linh 第一次到 Nam 家，见他的父母。她带了茶和水果，用餐时多用 ạ、dạ。",
+      "lines": [
+        {
+          "s": "M",
+          "name": "Nam",
+          "vi": "Bố mẹ, đây là Linh, bạn gái con.",
+          "zh": "爸妈，这是 Linh，我女朋友。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Cháu chào bố mẹ ạ. Lần đầu đến nhà, cháu mang chút trà và hoa quả.",
+          "zh": "叔叔阿姨好。第一次来，我带了一点茶和水果。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Mẹ",
+          "vi": "Bác cảm ơn cháu. Vào ngồi đi, đừng khách sáo. Nghe Nam nói cháu học tiếng Việt giỏi lắm.",
+          "zh": "谢谢你。快进来坐，别客气。听 Nam 说你越南语学得很好。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Cháu còn phải cố. Hôm nay được ăn cơm nhà, cháu vui lắm ạ.",
+          "zh": "还要继续努力。今天能在家里吃饭，我很高兴。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Bố",
+          "vi": "Mời cháu dùng cơm. Cứ gắp thêm, đừng ngại.",
+          "zh": "请吃饭吧。多夹一点，别不好意思。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Dạ, món này ngon quá ạ. Cháu cảm ơn ạ.",
+          "zh": "这道菜真好吃。谢谢叔叔阿姨。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Bác ơi, cháu xin phép về ạ, mai còn đi làm. Cháu cảm ơn bố mẹ nhiều.",
+          "zh": "我先告辞了，明天还要上班。非常感谢叔叔阿姨。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "称呼：先用 cháu / bác，再看对方是否请你改口",
+        "body": "ra mắt 表示把对象介绍给家人，比普通「去对方家里」更正式，通常意味着关系已经认真。第一次见面，晚辈自称 cháu，称对方父母 bác 或 bố mẹ 都可以；若对方还没说「gọi bố mẹ đi」，用 bác 更稳妥。对方长辈常自称 bác。进门带一点茶、水果或点心即可，不必贵重。",
+        "ex": [
+          {
+            "vi": "Cháu chào bố mẹ ạ. Cháu mang chút trà và hoa quả.",
+            "zh": "叔叔阿姨好。我带了一点茶和水果。"
+          },
+          {
+            "vi": "Bác cảm ơn cháu. Vào ngồi đi, đừng khách sáo.",
+            "zh": "谢谢你。快进来坐，别客气。"
+          }
+        ]
+      },
+      {
+        "title": "用餐和告辞：dạ、ạ，等长辈开口",
+        "body": "等长辈说 mời dùng cơm 再动筷。夹菜可先问「Cháu gắp món này được không ạ?」。称赞菜口味说「Món này ngon quá ạ」，不要只顾低头看手机。想离开时看一下对象，再对长辈说「Cháu xin phép về ạ」，并说明原因，例如明天上班。全程多用 ạ、dạ，语速放慢，比堆砌客套话更得体。",
+        "ex": [
+          {
+            "vi": "Mời cháu dùng cơm. Cứ gắp thêm, đừng ngại.",
+            "zh": "请吃饭吧。多夹一点，别不好意思。"
+          },
+          {
+            "vi": "Cháu xin phép về ạ, mai còn đi làm.",
+            "zh": "我先告辞了，明天还要上班。"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "ra mắt",
+            "见家长"
+          ],
+          [
+            "bạn gái",
+            "女朋友"
+          ],
+          [
+            "cháu",
+            "晚辈自称"
+          ],
+          [
+            "chút quà",
+            "一点礼物"
+          ],
+          [
+            "xin phép về",
+            "告辞"
+          ],
+          [
+            "lễ phép",
+            "有礼貌"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "第一次见对象父母、想告辞回家，哪一句最得体？",
+        "o": [
+          "Cháu xin phép về ạ, mai còn đi làm.",
+          "Tôi đi đây, không cần gửi.",
+          "Mình mệt, bố mẹ khỏi tiễn."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "晚辈向对方父母问好，常说：____ chào bố mẹ ạ.",
+        "a": "Cháu",
+        "hint": "一个词，晚辈自称"
+      },
+      {
+        "type": "order",
+        "q": "排成「这道菜真好吃。」",
+        "words": [
+          "Món",
+          "này",
+          "ngon",
+          "quá",
+          "ạ"
+        ],
+        "a": "Món này ngon quá ạ."
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Cháu chào bố mẹ ạ.",
+        "a": "Cháu chào bố mẹ ạ.",
+        "audio": ""
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "hotel-checkin",
+    "title": "酒店入住与房间问题",
+    "titleVi": "Nhận phòng khách sạn và xử lý sự cố",
+    "goal": "学会办理入住、出示证件、索取增值税发票，并礼貌地反映空调不凉、房间太吵，提出换房。",
+    "vocab": [
+      {
+        "vi": "đặt phòng",
+        "zh": "预订房间",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình đã đặt phòng trên mạng, ở hai đêm.",
+        "exZh": "我在网上订了房，住两晚。",
+        "audio": ""
+      },
+      {
+        "vi": "nhận phòng",
+        "zh": "办理入住",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mình muốn nhận phòng ạ.",
+        "exZh": "我想办理入住。",
+        "audio": ""
+      },
+      {
+        "vi": "trả phòng",
+        "zh": "退房",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Mai mình trả phòng lúc mười giờ.",
+        "exZh": "明天我十点退房。",
+        "audio": ""
+      },
+      {
+        "vi": "hộ chiếu",
+        "zh": "护照。国内证件常说 căn cước.",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Chị cho xem hộ chiếu với ạ.",
+        "exZh": "请出示一下护照。",
+        "audio": ""
+      },
+      {
+        "vi": "điều hoà",
+        "zh": "空调。南部也常说 máy lạnh。",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Điều hoà phòng mình không mát.",
+        "exZh": "我房间的空调不凉。",
+        "audio": ""
+      },
+      {
+        "vi": "không mát",
+        "zh": "不凉、不够冷",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Điều hoà không mát, mình xin đổi phòng.",
+        "exZh": "空调不凉，我想换房。",
+        "audio": ""
+      },
+      {
+        "vi": "ồn",
+        "zh": "吵、嘈杂",
+        "hv": "",
+        "pos": "形容词",
+        "ex": "Phòng hơi ồn vì sát thang máy.",
+        "exZh": "房间靠电梯，有点吵。",
+        "audio": ""
+      },
+      {
+        "vi": "đổi phòng",
+        "zh": "换房",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Bên mình còn phòng tầng cao hơn, chị đổi phòng được không ạ?",
+        "exZh": "我们还有更高层的房间，给您换可以吗？",
+        "audio": ""
+      },
+      {
+        "vi": "xuất hóa đơn VAT",
+        "zh": "开增值税发票（出差常用）",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Mình cần xuất hóa đơn VAT.",
+        "exZh": "我需要开增值税发票。",
+        "audio": ""
+      },
+      {
+        "vi": "mật khẩu wifi",
+        "zh": "Wi-Fi 密码",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Cho mình mật khẩu wifi nữa.",
+        "exZh": "再给我一下 Wi-Fi 密码。",
+        "audio": ""
+      },
+      {
+        "vi": "thang máy",
+        "zh": "电梯",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Phòng sát thang máy hơi ồn.",
+        "exZh": "靠电梯的房间有点吵。",
+        "audio": ""
+      },
+      {
+        "vi": "hành lý",
+        "zh": "行李",
+        "hv": "行李",
+        "pos": "名词",
+        "ex": "Mình xách hành lý lên được.",
+        "exZh": "行李我自己提就行。",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "办理入住，并反映空调和噪音",
+      "scene": "Linh 出差到河内，在酒店前台办理入住；进房后发现空调不凉、房间靠电梯较吵，回来请前台处理。",
+      "lines": [
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Chào anh, mình đã đặt phòng trên mạng, tên Linh, ở hai đêm.",
+          "zh": "你好，我在网上订了房，名字是 Linh，住两晚。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Lễ tân",
+          "vi": "Dạ, em tìm thấy rồi. Chị cho xem hộ chiếu với ạ. Phòng 602, tầng sáu.",
+          "zh": "找到了。请出示一下护照。602 房，六楼。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Mình cần xuất hóa đơn VAT, được chứ? Cho mình mật khẩu wifi nữa.",
+          "zh": "我需要开增值税发票，可以吧？再给我一下 Wi-Fi 密码。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Lễ tân",
+          "vi": "Được ạ. Mình gửi hóa đơn vào email. Wifi ghi trên thẻ phòng.",
+          "zh": "可以，发票发到邮箱。Wi-Fi 写在房卡上。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Anh ơi, điều hoà phòng mình không mát, và phòng hơi ồn vì sát thang máy.",
+          "zh": "前台，我房间的空调不凉，而且靠电梯有点吵。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Lễ tân",
+          "vi": "Em xin lỗi. Bên mình còn phòng tầng cao hơn, yên hơn. Chị đổi phòng được không ạ?",
+          "zh": "抱歉。我们还有更高层、更安静的房间。给您换可以吗？",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Được, cảm ơn anh. Mình xách hành lý lên được, không cần ai giúp.",
+          "zh": "好，谢谢。行李我自己提就行，不用派人。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "入住和发票：đặt phòng、nhận phòng、xuất hóa đơn VAT",
+        "body": "前台报姓名和晚数即可：「Mình đã đặt phòng trên mạng, tên …, ở hai đêm。」请出示护照说「Cho xem hộ chiếu với ạ」。出差常需 xuất hóa đơn VAT（有人仍称 hóa đơn đỏ），最好在办理入住时就说明，退房前再确认邮箱是否收到。要 Wi-Fi 说「Cho mình mật khẩu wifi」。",
+        "ex": [
+          {
+            "vi": "Mình đã đặt phòng trên mạng, ở hai đêm.",
+            "zh": "我在网上订了房，住两晚。"
+          },
+          {
+            "vi": "Mình cần xuất hóa đơn VAT, được chứ?",
+            "zh": "我需要开增值税发票，可以吧？"
+          }
+        ]
+      },
+      {
+        "title": "反映房间问题：说清楚状况，再提请求",
+        "body": "河内写空调，常用 điều hoà（南部多说 máy lạnh）。反映问题先称呼「Anh/Chị ơi」，再说具体状况，例如 không mát、hơi ồn vì sát thang máy，然后提出 đổi phòng。这样比只说「phòng kém」更容易得到处理。对前台不必发火，短、清楚、留一句 cảm ơn 即可。",
+        "ex": [
+          {
+            "vi": "Điều hoà phòng mình không mát.",
+            "zh": "我房间的空调不凉。"
+          },
+          {
+            "vi": "Phòng hơi ồn vì sát thang máy. Mình xin đổi phòng ạ.",
+            "zh": "房间靠电梯有点吵。我想换房。"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "nhận phòng",
+            "办理入住"
+          ],
+          [
+            "trả phòng",
+            "退房"
+          ],
+          [
+            "điều hoà",
+            "空调"
+          ],
+          [
+            "đổi phòng",
+            "换房"
+          ],
+          [
+            "hộ chiếu",
+            "护照"
+          ],
+          [
+            "hành lý",
+            "行李"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "房间空调不凉，哪一句最清楚、也最礼貌？",
+        "o": [
+          "Anh ơi, điều hoà phòng mình không mát.",
+          "Phòng này kém quá, mình không ở.",
+          "Cho mình một bát điều hoà."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "出差要开增值税发票，可以说：Mình cần ____.",
+        "a": "xuất hóa đơn VAT",
+        "hint": "四个词，含 VAT"
+      },
+      {
+        "type": "order",
+        "q": "排成「我房间的空调不凉。」",
+        "words": [
+          "Điều hoà",
+          "phòng",
+          "mình",
+          "không mát"
+        ],
+        "a": "Điều hoà phòng mình không mát."
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Mình cần xuất hóa đơn VAT.",
+        "a": "Mình cần xuất hóa đơn VAT.",
+        "audio": ""
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "office-smalltalk",
+    "title": "办公室闲聊",
+    "titleVi": "Tán gẫu với đồng nghiệp",
+    "goal": "学会和同事打招呼、聊周末、约午饭、谈到加班和截止日期，语气轻松但不抱怨上司。",
+    "vocab": [
+      {
+        "vi": "đồng nghiệp",
+        "zh": "同事",
+        "hv": "同业",
+        "pos": "名词",
+        "ex": "Hải là đồng nghiệp của Linh.",
+        "exZh": "Hải 是 Linh 的同事。",
+        "audio": ""
+      },
+      {
+        "vi": "tán gẫu",
+        "zh": "闲聊、聊天（口语）",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Hai người tán gẫu lúc chờ họp.",
+        "exZh": "两个人趁开会前闲聊了几句。",
+        "audio": ""
+      },
+      {
+        "vi": "cuối tuần",
+        "zh": "周末",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Cuối tuần vui không?",
+        "exZh": "周末过得怎么样？",
+        "audio": ""
+      },
+      {
+        "vi": "họp",
+        "zh": "开会",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Sáng nay không họp sớm.",
+        "exZh": "今早没有早会。",
+        "audio": ""
+      },
+      {
+        "vi": "cuộc họp",
+        "zh": "会议、一场会",
+        "hv": "会合",
+        "pos": "名词",
+        "ex": "Cuộc họp lúc mười một rưỡi mới tan.",
+        "exZh": "十一点半才散会。",
+        "audio": ""
+      },
+      {
+        "vi": "tăng ca",
+        "zh": "加班。也可说 làm thêm giờ。",
+        "hv": "",
+        "pos": "动词",
+        "ex": "Chủ nhật mình tăng ca.",
+        "exZh": "周日我加班了。",
+        "audio": ""
+      },
+      {
+        "vi": "hạn chót",
+        "zh": "截止日期、最后期限",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Dự án đến hạn chót rồi.",
+        "exZh": "项目已经到截止日期了。",
+        "audio": ""
+      },
+      {
+        "vi": "dự án",
+        "zh": "项目",
+        "hv": "预案",
+        "pos": "名词",
+        "ex": "Dự án này hơi căng.",
+        "exZh": "这个项目有点紧。",
+        "audio": ""
+      },
+      {
+        "vi": "đi ăn trưa",
+        "zh": "去吃午饭",
+        "hv": "",
+        "pos": "短语",
+        "ex": "Trưa đi ăn phở không?",
+        "exZh": "中午去吃粉吗？",
+        "audio": ""
+      },
+      {
+        "vi": "sảnh",
+        "zh": "大堂、门厅",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Mình xuống sảnh đợi bạn.",
+        "exZh": "我到大堂等你。",
+        "audio": ""
+      },
+      {
+        "vi": "trà đá",
+        "zh": "冰茶（办公室里很常见）",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Mình pha trà đá để sẵn đây.",
+        "exZh": "我泡了冰茶放这儿。",
+        "audio": ""
+      },
+      {
+        "vi": "sếp",
+        "zh": "上司（很口语；当面慎用）",
+        "hv": "",
+        "pos": "名词",
+        "ex": "Sếp hôm nay đi họp ngoài.",
+        "exZh": "上司今天外出开会了。",
+        "audio": ""
+      }
+    ],
+    "dialogue": {
+      "title": "星期一早上和同事约午饭",
+      "scene": "星期一早上，Linh 和同事 Hải 在办公室简短闲聊，随后约中午一起去吃粉。",
+      "lines": [
+        {
+          "s": "M",
+          "name": "Hải",
+          "vi": "Chào Linh, cuối tuần vui không? Thứ hai lại đến rồi.",
+          "zh": "Linh，周末过得怎么样？星期一又来了。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Vui, mình đi Hồ Tây chạy bộ. Còn bạn? Trông hơi mệt.",
+          "zh": "挺好的，去西湖跑步了。你呢？看着有点累。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Hải",
+          "vi": "Chủ nhật tăng ca, dự án đến hạn chót. May sáng nay không họp sớm.",
+          "zh": "周日加班了，项目赶上截止日。幸好今早没有早会。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Vậy trưa đi ăn phở cho lấy sức? Mình biết một quán gần văn phòng.",
+          "zh": "那中午去吃碗粉补补？我知道办公室附近一家店。",
+          "audio": ""
+        },
+        {
+          "s": "M",
+          "name": "Hải",
+          "vi": "Đi chứ. Tan họp lúc mười một rưỡi mình xuống sảnh nhé.",
+          "zh": "走啊。十一点半开完会，我到大堂找你。",
+          "audio": ""
+        },
+        {
+          "s": "F",
+          "name": "Linh",
+          "vi": "Được. Mình pha trà đá để sẵn đây, bạn uống một ngụm đã.",
+          "zh": "好。我泡了冰茶放这儿，你先喝一口。",
+          "audio": ""
+        }
+      ]
+    },
+    "grammar": [
+      {
+        "title": "办公室称呼：mình / bạn，慎用 sếp",
+        "body": "同辈同事用 mình / bạn 最稳妥；对年长同事用 anh / chị。sếp 是很口语的「上司」，背后说可以，当面最好改叫 anh/chị 或 anh/chị quản lý。星期一用「Cuối tuần vui không?」开场很常见，不必一开口就谈工作。约午饭是拉近关系的常用方式，说清时间和会合地点即可。",
+        "ex": [
+          {
+            "vi": "Chào Linh, cuối tuần vui không?",
+            "zh": "Linh，周末过得怎么样？"
+          },
+          {
+            "vi": "Tan họp lúc mười một rưỡi mình xuống sảnh nhé.",
+            "zh": "十一点半开完会，我到大堂找你。"
+          }
+        ]
+      },
+      {
+        "title": "谈加班可以同情，但不要当众抱怨",
+        "body": "tăng ca 和 làm thêm giờ 都是加班；截止日期说 hạn chót 或 hạn cuối。同事说加班很累，回一句「Vậy trưa đi ăn phở cho lấy sức」比一起抱怨上司更得体。河内办公室常自备 trà đá，递一杯是很日常的招呼，不是正式请客。",
+        "ex": [
+          {
+            "vi": "Chủ nhật tăng ca, dự án đến hạn chót.",
+            "zh": "周日加班了，项目赶上截止日。"
+          },
+          {
+            "vi": "Vậy trưa đi ăn phở cho lấy sức?",
+            "zh": "那中午去吃碗粉补补？"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "match",
+        "q": "连连看",
+        "pairs": [
+          [
+            "đồng nghiệp",
+            "同事"
+          ],
+          [
+            "tán gẫu",
+            "闲聊"
+          ],
+          [
+            "tăng ca",
+            "加班"
+          ],
+          [
+            "hạn chót",
+            "截止日期"
+          ],
+          [
+            "đi ăn trưa",
+            "去吃午饭"
+          ],
+          [
+            "trà đá",
+            "冰茶"
+          ]
+        ]
+      },
+      {
+        "type": "mcq",
+        "q": "想约同事中午一起吃饭，哪一句最自然？",
+        "o": [
+          "Trưa đi ăn phở cho lấy sức?",
+          "Sếp ơi, mình không muốn họp.",
+          "Bạn về nhà ăn với bố mẹ đi."
+        ],
+        "a": 0
+      },
+      {
+        "type": "fill",
+        "q": "项目已经到截止日期：Dự án đến ____ rồi.",
+        "a": "hạn chót",
+        "hint": "两个词，表示最后期限"
+      },
+      {
+        "type": "order",
+        "q": "排成「周末过得怎么样？」",
+        "words": [
+          "Cuối tuần",
+          "vui",
+          "không"
+        ],
+        "a": "Cuối tuần vui không?"
+      },
+      {
+        "type": "dictation",
+        "q": "听写",
+        "vi": "Chủ nhật tăng ca, dự án đến hạn chót.",
+        "a": "Chủ nhật tăng ca, dự án đến hạn chót.",
+        "audio": ""
+      }
+    ]
   }
 ]

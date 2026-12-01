@@ -62,7 +62,7 @@ export function speak(file: string | undefined, text: string, who: "M" | "F" = "
   if (!au) au = new Audio();
   const a = au;
   a.onended = () => { if (tok === my) { speaking = ""; subs.forEach((f) => f()); } };
-  a.onerror = () => { if (tok === my) { mp3Broken = true; tryTts(); } };
+  a.onerror = () => { if (tok === my) { tryTts(); } };
   a.playbackRate = rate;
   a.src = AUDIO_BASE + file;
   a.play().catch(() => { if (tok === my) tryTts(); });

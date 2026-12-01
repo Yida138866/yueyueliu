@@ -91,7 +91,7 @@ html = f'''<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#ffe4ea"/>
-<meta name="description" content="越来越溜：华语学习者的越南语自学站，默认北部（河内）口音。字母、六声、十课情境与听力练习，全部免费。"/>
+<meta name="description" content="越来越溜：华语学习者的越南语自学站，默认北部（河内）口音。字母、六声、情境课程与听力练习，全部免费。"/>
 <title>越来越溜 · 华语朋友的越南语自学站</title>
 <link rel="manifest" href="./manifest.json"/>
 <link rel="icon" href="./assets/icon-192.png"/>

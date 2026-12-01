@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useT } from "./i18n";
 import { getPet, levelOf } from "./pet";
 import { buddySrc } from "./petart";
+import { LESSONS } from "./lesson";
 import { lessonDoneCount, progress } from "./progress";
 import { listenStats } from "./listen";
 
@@ -54,7 +55,7 @@ export function StudentCard() {
       const lines = [
         `姓名：${d.n}    班级：${d.c || "（未填）"}`,
         `伙伴等级：${d.lv}    经验：${d.xp}    星星：${d.st}`,
-        `完成课程：${d.ls} / 10    连续学习：${d.s} 天`,
+        `完成课程：${d.ls} / ${LESSONS.length}    连续学习：${d.s} 天`,
         `听力答题：${d.ln ? d.lp + "%" : "暂无"}（共 ${d.ln} 题）`,
         `日期：${d.d}`,
       ];
@@ -116,7 +117,7 @@ export function TeacherView() {
                   <td style={{ padding: "6px 8px" }}>{r.row.lv}</td>
                   <td style={{ padding: "6px 8px" }}>{r.row.xp}</td>
                   <td style={{ padding: "6px 8px" }}>{r.row.st}</td>
-                  <td style={{ padding: "6px 8px" }}>{r.row.ls}/10</td>
+                  <td style={{ padding: "6px 8px" }}>{r.row.ls}/{LESSONS.length}</td>
                   <td style={{ padding: "6px 8px" }}>{r.row.ln ? `${r.row.lp}%` : "—"}</td>
                   <td style={{ padding: "6px 8px" }}>{r.row.s}</td>
                   <td style={{ padding: "6px 8px" }}>{r.row.d}</td>

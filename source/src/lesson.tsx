@@ -22,7 +22,7 @@ export function LessonsPage({ open, onOpen }: { open?: number; onOpen: (n?: numb
   if (open) { const L = LESSONS.find((x) => x.id === open); if (L) return <LessonView L={L} onBack={() => onOpen(undefined)} />; }
   return (
     <div>
-      <div className="hero"><h1>{T("情境课程")}</h1><p>{T("十课日常生活：见面、家庭、价钱、点餐、购物、问路、时间、住宿、身体不适，以及和朋友聊天。每课都有词汇、对话、语法小记和练习。内容全部原创，讲解以北部口音为准。")}</p></div>
+      <div className="hero"><h1>{T("情境课程")}</h1><p>{T("从打招呼、点餐问路，到恋爱用语、见家长、酒店入住和办公室闲聊，共")} {LESSONS.length} {T("课。每课都有词汇、对话、语法小记和练习。内容全部原创，讲解以北部口音为准。")}</p></div>
       <div className="lesson-list">
         {LESSONS.map((L) => {
           const p = lessonProg(L.id);

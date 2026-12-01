@@ -342,7 +342,7 @@ function SearchView() {
       <h3 style={{ margin: "0 0 8px" }}>{T("查词")}</h3>
       <input className="fill" value={q} onChange={(e) => setQ(e.target.value)} placeholder={T("输入中文或越南语")} autoFocus />
       <div style={{ marginTop: 8 }}>
-        {!q.trim() ? <p className="muted">{T("在本站十课词汇里查找，不会离开当前页。")}</p> : null}
+        {!q.trim() ? <p className="muted">{T("在本站课程词汇里查找，不会离开当前页。")}</p> : null}
         {q.trim() && !hits.length ? <p className="muted">{T("没有找到。试试更短的词，或去课程里学新词。")}</p> : null}
         {hits.map((h, i) => (
           <div key={h.v.vi + i} className="card" style={{ padding: 10, marginBottom: 6 }}>
@@ -367,7 +367,7 @@ function CheckinView() {
         <div className="stat"><b>🔥 {pet.streak}</b><span>{T("连续天数")}</span></div>
         <div className="stat"><b>⭐ {pet.stars}</b><span>{T("星星")}</span></div>
         <div className="stat"><b>{pet.todayXp}/60</b><span>{T("今日经验")}</span></div>
-        <div className="stat"><b>{lessonDoneCount()}/10</b><span>{T("完成课程")}</span></div>
+        <div className="stat"><b>{lessonDoneCount()}/{LESSONS.length}</b><span>{T("完成课程")}</span></div>
       </div>
       <button className="kbtn pri" style={{ marginTop: 10 }} disabled={!canDaily()} onClick={() => {
         const r = takeDaily();

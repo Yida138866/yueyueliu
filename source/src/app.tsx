@@ -105,14 +105,14 @@ function Home() {
         </div>
       </section>
       <div className="stats">
-        <div className="stat"><b>{done}/10</b><span>{T("完成课程")}</span></div>
+        <div className="stat"><b>{done}/{LESSONS.length}</b><span>{T("完成课程")}</span></div>
         <div className="stat"><b>{ls.tn ? ls.pct + "%" : "—"}</b><span>{T("听力正确率")}</span></div>
         <div className="stat"><b>Lv.{levelOf(pet.xp)}</b><span>{T(pet.name)}</span></div>
         <div className="stat"><b>⭐ {pet.stars}</b><span>{T("星星")}</span></div>
       </div>
       <div className="navgrid" style={{ marginTop: 14 }}>
         <a className="navcard" href="#/pron"><b>{T("字母与六声")}</b><span>{T("29 个字母、声母组合、北部六声和音节表。")}</span></a>
-        <a className="navcard" href="#/lessons"><b>{T("十课情境")}</b><span>{T("从打招呼到和朋友聊天，含对话、语法和练习。")}</span></a>
+        <a className="navcard" href="#/lessons"><b>{T("情境课程")}</b><span>{T("从打招呼到办公室闲聊，含对话、语法和练习。")}</span></a>
         <a className="navcard" href="#/listen"><b>{T("听力套题")}</b><span>{T("每课 3 套，练习或考试模式，做完可看中文对照文本。")}</span></a>
         <a className="navcard" href="#/pet"><b>{T("学习伙伴")}</b><span>{T("右下角的伙伴会陪你练习。做练习得经验和星星，星星可以换配饰。")}</span></a>
         <a className="navcard" href="#/card"><b>{T("学习卡")}</b><span>{T("生成一张卡片发给老师，老师可在查看页一次核对。")}</span></a>

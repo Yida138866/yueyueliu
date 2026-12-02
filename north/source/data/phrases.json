@@ -1,0 +1,152 @@
+[
+  {
+    "vi": "Xin chào!",
+    "zh": "你好！",
+    "audio": "buddy_00"
+  },
+  {
+    "vi": "Cảm ơn bạn.",
+    "zh": "谢谢你。",
+    "audio": "buddy_01"
+  },
+  {
+    "vi": "Không có gì.",
+    "zh": "不客气。",
+    "audio": "buddy_02"
+  },
+  {
+    "vi": "Bạn khỏe không?",
+    "zh": "你还好吗？",
+    "audio": "buddy_03"
+  },
+  {
+    "vi": "Mình khỏe, cảm ơn.",
+    "zh": "我很好，谢谢。",
+    "audio": "buddy_04"
+  },
+  {
+    "vi": "Hẹn gặp lại.",
+    "zh": "再见，下次见。",
+    "audio": "buddy_05"
+  },
+  {
+    "vi": "Xin lỗi.",
+    "zh": "对不起。",
+    "audio": "buddy_06"
+  },
+  {
+    "vi": "Không sao.",
+    "zh": "没关系。",
+    "audio": "buddy_07"
+  },
+  {
+    "vi": "Bạn tên là gì?",
+    "zh": "你叫什么名字？",
+    "audio": "buddy_08"
+  },
+  {
+    "vi": "Rất vui được gặp bạn.",
+    "zh": "很高兴认识你。",
+    "audio": "buddy_09"
+  },
+  {
+    "vi": "Cho mình hỏi đường.",
+    "zh": "请问怎么走？",
+    "audio": "buddy_10"
+  },
+  {
+    "vi": "Ngon quá!",
+    "zh": "太好吃了！",
+    "audio": "buddy_11"
+  },
+  {
+    "vi": "Bao nhiêu tiền?",
+    "zh": "多少钱？",
+    "audio": "buddy_12"
+  },
+  {
+    "vi": "Hơi đắt.",
+    "zh": "有点贵。",
+    "audio": "buddy_13"
+  },
+  {
+    "vi": "Đi thẳng rồi rẽ trái.",
+    "zh": "直走，然后向左转。",
+    "audio": "buddy_14"
+  },
+  {
+    "vi": "Bây giờ là mấy giờ?",
+    "zh": "现在几点了？",
+    "audio": "buddy_15"
+  },
+  {
+    "vi": "Hôm nay mình rảnh.",
+    "zh": "今天我有空。",
+    "audio": "buddy_16"
+  },
+  {
+    "vi": "Chúc bạn vui vẻ.",
+    "zh": "祝你开心。",
+    "audio": "buddy_17"
+  },
+  {
+    "vi": "Mình đang học tiếng Việt.",
+    "zh": "我正在学越南语。",
+    "audio": "buddy_18"
+  },
+  {
+    "vi": "Bạn nói chậm giúp mình với.",
+    "zh": "请说慢一点。",
+    "audio": "buddy_19"
+  },
+  {
+    "vi": "Mình chưa hiểu.",
+    "zh": "我还没听懂。",
+    "audio": "buddy_20"
+  },
+  {
+    "vi": "Lặp lại giúp mình nhé.",
+    "zh": "请再重复一遍。",
+    "audio": "buddy_21"
+  },
+  {
+    "vi": "Trời đẹp quá.",
+    "zh": "天气真好。",
+    "audio": "buddy_22"
+  },
+  {
+    "vi": "Uống cà phê nhé.",
+    "zh": "一起喝咖啡吧。",
+    "audio": "buddy_23"
+  },
+  {
+    "vi": "Mình đi đây.",
+    "zh": "我先走了。",
+    "audio": "buddy_24"
+  },
+  {
+    "vi": "Giữ sức khỏe nhé.",
+    "zh": "注意身体。",
+    "audio": "buddy_25"
+  },
+  {
+    "vi": "Cố lên!",
+    "zh": "加油！",
+    "audio": "buddy_26"
+  },
+  {
+    "vi": "Mai gặp lại.",
+    "zh": "明天见。",
+    "audio": "buddy_27"
+  },
+  {
+    "vi": "Được chứ?",
+    "zh": "可以吗？",
+    "audio": "buddy_28"
+  },
+  {
+    "vi": "Mình muốn một ly cà phê sữa đá.",
+    "zh": "我想要一杯冰奶咖啡。",
+    "audio": "buddy_29"
+  }
+]
